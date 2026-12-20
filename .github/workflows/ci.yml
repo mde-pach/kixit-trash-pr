@@ -1,0 +1,39 @@
+name: ci
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: ['main']
+  merge_group:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      pythons:
+        description: JSON list of Python versions to test instead of the classifiers' ones
+        type: string
+        default: ""
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}-${{ inputs.pythons }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    uses: mde-pach/kixit/.github/workflows/python-checks.yml@790e78efbfdd28fc2cc2c8894891847b4501e3f9 # v0.1.0
+    permissions: {contents: read}
+    with:
+      pythons: ${{ inputs.pythons }}
+
+  build:
+    uses: mde-pach/kixit/.github/workflows/python-build.yml@790e78efbfdd28fc2cc2c8894891847b4501e3f9 # v0.1.0
+    permissions: {contents: read}
+
+  # the check to require on the default branch: it fails when any job above failed
+  report:
+    if: ${{ !cancelled() }}
+    needs: [checks, build]
+    uses: mde-pach/kixit/.github/workflows/python-report.yml@790e78efbfdd28fc2cc2c8894891847b4501e3f9 # v0.1.0
+    permissions: {contents: read, actions: read}
+
