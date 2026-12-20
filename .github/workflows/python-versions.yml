@@ -14,14 +14,15 @@ concurrency:
 
 jobs:
   scan:
-    uses: mde-pach/kixit/.github/workflows/python-versions-scan.yml@9f74b366cec2344464db55aa99cb705543ea6e63 # v0.1.0
+    uses: mde-pach/kixit/.github/workflows/python-versions-scan.yml@0a4d6c39b1a186b5728756ae544c21a7e3034d3e # v0.1.0
     permissions: {contents: read}
 
   test:
     needs: scan
     if: needs.scan.outputs.newer != ''
     uses: ./.github/workflows/ci.yml
-    permissions: {contents: read}
+    # what ci.yml's jobs ask for: GitHub refuses to start the run when the caller grants less
+    permissions: {contents: read, actions: read, pull-requests: write}
     with:
       pythons: ${{ needs.scan.outputs.newer }}
 
