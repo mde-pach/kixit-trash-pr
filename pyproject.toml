@@ -1,0 +1,24 @@
+[project]
+name = "trashpr"
+version = "0.1.0"
+description = "Trash library to try kixit on pull requests."
+readme = "README.md"
+requires-python = ">=3.13"
+license = "MIT"
+classifiers = [
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = []
+
+[build-system]
+requires = ["uv_build>=0.8.14,<0.9.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = ["pytest>=9"]
+
+[tool.coverage.report]
+fail_under = 80
