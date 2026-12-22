@@ -22,3 +22,7 @@ dev = ["pytest>=9"]
 
 [tool.coverage.report]
 fail_under = 80
+
+[tool.ruff]
+
+[tool.ty]
